@@ -60,6 +60,7 @@ CREATE TABLE etl_project_transformed_data_table(
   dt_customer DATE
 ) ENCODE AUTO;
 
+```
 
 ## Next, load the transformed data from S3 into Redshift using the COPY command:
 COPY etl_project_transformed_data_table
@@ -70,25 +71,24 @@ DELIMITER ',';
 
 
 Verify that the data is loaded:
-
+```sql
 SELECT * FROM etl_project_transformed_data_table;
-
+```
 Run an analytics query to test:
 
-
+```sql
 SELECT education, COUNT(id), AVG(income)
 FROM etl_project_transformed_data_table
 GROUP BY education;
+```
 
+---
 
-Conclusion
-
+## Conclusion
 We successfully implemented a full ETL workflow:
-
 Extracted raw data into Amazon S3
-
 Transformed it using AWS Glue and Apache Spark
-
 Loaded the final dataset into Amazon Redshift
-
 This completes the ETL project. Thank you for following along!
+
+---
